@@ -1,0 +1,33 @@
+<nav class="d-flex jc-space-between">
+    {{ if .IsHome }}
+    <div id="home-pic"><img src="{{ "images/home-pic.png" | relURL }}" alt="penguin header image"></div>
+    
+    {{ else }}
+    <ul id="nav-home-bar" class="d-flex ai-center gap-8">
+        <li class="d-flex ai-center gap-8">
+            <a id="nav-home" href="{{ site.BaseURL }}" class="soft-shadow">
+                <span class="icon-home"></span>
+            </a>
+        </li>
+
+        {{ with .GetTerms "tags" }}
+            {{ $firstTag := index . 0 }}
+            <li class="ws-nowrap"><a href="{{ $firstTag.RelPermalink }}">{{ $firstTag.LinkTitle }}</a></li>
+        {{ end }}
+
+        <li aria-current="page">{{ .Title }}</li>
+    </ul>    
+    {{ end }}
+
+    <details id="user-preferences">
+        <summary></summary>
+        <menu id="user-preferences-menu" class="soft-shadow d-flex">
+            <li>
+                <p>Colour scheme</p>
+                <div></div>
+                <div></div>
+                <div></div>
+            </li>
+        </menu>
+    </details>
+</nav>

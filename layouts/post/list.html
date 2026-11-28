@@ -1,0 +1,24 @@
+{{ partial "header.html" . }}
+
+<h1>{{ .Title | markdownify }}</h1>
+
+{{ .Content }}
+
+<div id="tag-list">
+  {{ range $name, $taxonomy := .Site.Taxonomies.tags }}
+    <span class="small-link">
+      <a href="{{ "/tags/" | relLangURL }}{{ $name | urlize }}/">#{{ $name }} <span>({{ $taxonomy.Count }})</span></a>
+    </span>
+  {{ end }}
+</div>
+
+
+<ul>
+  {{ range .Pages }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+  {{ end }}
+</ul>
+
+{{ partial "footer.html" . }}

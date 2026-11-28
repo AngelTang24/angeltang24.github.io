@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ .Title }} | {{ .Site.Title }}</title>
+    <link rel="stylesheet" href="{{ "css/style.css" | relURL }}" />
+    <link rel="stylesheet" href="{{ "css/fonts.css" | relURL }}" />
+  </head>
+
+  <body>
+    <div id="wrapper">
+        <header id="layout-header">
+          {{ partial "header.html" . }} 
+        </header>
+
+        <aside id="layout-nav">
+          <ul id="nav-menu">
+            <li class="color-cb"><a href="/about-me/"><span class="icon-person"></span><p>Me</p></a></li>
+            <li class="color-ag"><a href="/post/"><span class="icon-post"></span><p>Blog</p></a></li>
+            <li class="color-vc"><a href="/note/"><span class="icon-note"></span><p>Wall</p></a></li>
+            <li class="color-sg"><a href="/about-site/"><span class="icon-site"></span><p>Site</p></a></li>
+          </ul>
+        </aside>
+
+        <article id="layout-content">{{ block "main" . }}{{ end }}</article>
+
+        <footer id="layout-footer">
+            {{ partial "footer.html" . }} 
+        </footer>
+    </div>
+  </body>
+</html>
+  

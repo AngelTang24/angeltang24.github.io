@@ -1,0 +1,23 @@
+baseURL: https://example.org/
+locale: "en-us"
+title: "TYJ"
+footnotereturnlinkcontents: "↩"
+
+permalinks:
+  note: "/note/:year/:month/:slug/"
+  post: "/post/:year/:month/:slug/"
+
+menu:
+  main:
+    - name: About Me
+      url: "about-me/"
+      weight: 1
+    - name: Blog
+      url: "post/"
+      weight: 2
+    - name: Wall
+      url: "note/"
+      weight: 3
+    - name: About Site
+      url: "about-site/"
+      weight: 4
