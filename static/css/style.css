@@ -58,6 +58,15 @@ a:hover {
     text-underline-offset: 5px;
 }
 
+/* TOC */
+.toc p { margin: 0; font-size: 0.85em; }
+.toc ul {
+    list-style: none;
+    padding: 0 1em;
+    margin: 0;
+}
+.toc li { font-size: 0.85em; }
+.toc { padding: 0.75em; border: 0 dotted currentColor; box-shadow: 0px 0px 5px rgba(0,0,0,0.1); }
 
 /**********/
 /* LAYOUT */

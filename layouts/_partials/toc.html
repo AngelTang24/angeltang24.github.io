@@ -1,0 +1,6 @@
+{{ if and .Fragments.Headings (ne .Params.toc false) }}
+<div class="toc">
+  <p>Table of Contents<p>
+  {{ .TableOfContents }}
+</div>
+{{ end }}

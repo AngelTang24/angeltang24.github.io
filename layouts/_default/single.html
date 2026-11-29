@@ -4,6 +4,7 @@
 	<p class="article-meta">Last edited <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 January 2006" }}</time></p>
 </div>
 
+{{ partial "toc.html" . }}
 {{ .Content }}
 
 {{ end }}
