@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <h1>{{ .Title | markdownify }}</h1>
+  {{ .Content }}
+
+  {{ $pages := .RegularPages.ByTitle.Reverse }}
+  {{ range (.Paginate $pages 7).Pages }}
+  <div class="note">
+    <p>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a> 
+        <small>({{ .Date.Format "Jan 2" }})</small>
+    </p>
+    <div class="note-content">{{ .Content }}</div>
+  </div>
+  {{ end }}
+  {{ partial "pagination.html" (dict "page" . "format" "terse") }}
+  <script>
+    const random = (min, max) => Math.random() * (max - min) + min;
+    document.querySelectorAll('.note').forEach(note => {
+        note.style.setProperty('--note-angle', `${random(-1.2, 1.2)}deg`);
+        note.style.setProperty('--tape-x', `${random(20, 80)}%`);
+        note.style.setProperty('--tape-y', `${random(-17, -10)}px`);
+        note.style.setProperty('--tape-angle', `${random(-8, 8)}deg`);
+    });
+  </script>
+{{ end }}
+
+

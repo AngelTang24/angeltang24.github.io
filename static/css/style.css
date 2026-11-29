@@ -68,6 +68,44 @@ a:hover {
 .toc li { font-size: 0.85em; }
 .toc { padding: 0.75em; border: 0 dotted currentColor; box-shadow: 0px 0px 5px rgba(0,0,0,0.1); }
 
+/********/
+/* WALL */
+/********/
+.note {
+    position: relative;
+    transform: rotate(var(--note-angle));
+    border-width: 0;
+    background-color: var(--ash-grey-light);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    padding: 0.75em 1.15em; 
+    margin: 2em 0;
+}
+.note::before {
+    content: '';
+    position: absolute;
+    left: var(--tape-x);
+    top: var(--tape-y);
+    width: 75px;
+    height: 25px;
+    z-index: 2;
+    background-color: rgba(256,256,256,0.7);
+    border: 2px solid rgba(255,255,255,0.5);
+    box-shadow: 2px 2px 2px rgba(0,0,0,0.4);
+    transform: translateX(-50%) rotate(var(--tape-angle));
+}
+.note-content { font-size: 0.9em; }
+
+.note blockquote { background-color: var(--light-grey); }
+
+.pagination-terse {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: row; 
+    justify-content: space-around;
+    margin-bottom: 2em;
+}
+
 /**********/
 /* LAYOUT */
 /**********/

@@ -18,7 +18,7 @@
       {{ range .Pages }}
       <li>
         <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        <small>(<span class="date">{{ .Date.Format "Jan 2" }}</span>)</small>
+        <small>({{ .Date.Format "Jan 2" }})</small>
       </li>
       {{ end }}
     </ul>
