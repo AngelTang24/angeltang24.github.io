@@ -12,12 +12,16 @@
     {{ end }}
   </div>
 
-  <ul>
-    {{ range .Pages }}
-    <li>
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-    </li>
-    {{ end }}
-  </ul>
+  {{ range .Pages.GroupByDate "2006" }}
+    <h2>{{ .Key }}</h2>
+    <ul>
+      {{ range .Pages }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <small>(<span class="date">{{ .Date.Format "Jan 2" }}</span>)</small>
+      </li>
+      {{ end }}
+    </ul>
+  {{ end }}
 
 {{ end }}

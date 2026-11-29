@@ -8,19 +8,56 @@
     --sunflower-gold: #f7b32b;
     --light-grey: #f9f9f9;
     --menu-border: #cfcdd1;  
+    --meta-grey: #5C6167;
 }
 
-body { background-color: #F5F5F5; line-height: 1.5em }
-img { float: left; margin-right: 15px; margin-bottom: 5px; max-width: 400px; }
+body { color: var(--charcoal-blue); background-color: #F5F5F5; line-height: 1.5em }
+img { max-width: 100%; width: 100%; height: auto; margin: 0; }
 /* float gives it newspaper-like wrapping */
-@media screen and (max-width: 55em) {
-    img { float: none; max-width: 100%; width: 100%; height: auto; margin: 0; }
+
+/* HEADINGS */
+h1, h2, h3 { margin: 0.75em 0 0.25em 0; font-stretch: 87.5% }
+h1 { font-size: 2em; }
+h2 { font-weight: 600; font-size: 1.5em; border-bottom: 2px dotted currentColor; }
+h3 { font-weight: 500; font-style: italic; font-size: 1.35em; }
+h3 + p { margin-top: 0.25em; }
+
+small { color: var(--meta-grey); }
+sup { position: relative; vertical-align: baseline; top: -0.5em; }
+
+/* ARTICLE META */
+.article-meta, .small-link { font-size: 0.85em; margin-top: 0.5em; color: var(--meta-grey); }
+
+/* LISTS */
+ul { list-style-type: square; }
+
+/* BLOCKQUOTES */
+blockquote {
+	padding: 0.5px 1em;
+	background-color: var(--ash-grey-light);
+	border-left: 5px solid var(--ash-grey);
 }
 
-/************/
-/* HEADINGS */
-/************/
-h1 { margin: 0.75em 0 0.25em 0; }
+
+/* LINKS */
+a {
+    color: var(--vibrant-coral-dark);
+    text-decoration: underline 1px var(--vibrant-coral-dark);
+    text-underline-offset: 3px; 
+    transition: 
+        color 0.3s cubic-bezier(.4, 0, .2, 1), 
+        text-decoration-color 0.3s cubic-bezier(.4, 0, .2, 1), 
+        text-decoration-thickness 0.3s cubic-bezier(.4, 0, .2, 1), 
+        text-underline-offset 0.3s cubic-bezier(.4, 0, .2, 1);
+    overflow-wrap:break-word; 
+}
+
+a:hover {
+    color: var(--vibrant-coral);
+    text-decoration: underline 2px var(--vibrant-coral);
+    text-underline-offset: 5px;
+}
+
 
 /**********/
 /* LAYOUT */
@@ -50,7 +87,6 @@ h1 { margin: 0.75em 0 0.25em 0; }
 }
 
 @media screen and (max-width: 55em){
-    #layout-content { padding: 1.15rem 0.75rem; }
     #wrapper { display: block; width: auto; margin: 0.75em 1.15em; }
 } /* necessary to have width: auto; else width: 100vw will conflict */
 
@@ -64,7 +100,7 @@ h1 { margin: 0.75em 0 0.25em 0; }
 /* shared */
 #nav-menu { margin: 1em 0; padding: 0; list-style: none; display: flex; position: sticky; z-index: 10; }
 #nav-menu li > a { display: flex; align-items: center; text-decoration: none; }
-#nav-menu li > a > p { margin: 0; }
+#nav-menu li > a > p { color: var(--charcoal-blue); margin: 0; }
 
 @media screen and (width > 55em) {
     #nav-menu {
