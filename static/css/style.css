@@ -20,7 +20,7 @@ h1, h2, h3 { margin: 0.75em 0 0.25em 0; font-stretch: 87.5% }
 h1 { font-size: 2em; }
 h2 { font-weight: 600; font-size: 1.5em; border-bottom: 2px dotted currentColor; }
 h3 { font-weight: 500; font-style: italic; font-size: 1.35em; }
-h3 + p { margin-top: 0.25em; }
+h3 + p, h3 + ul { margin-top: 0.25em; }
 
 small { color: var(--meta-grey); }
 sup { position: relative; vertical-align: baseline; top: -0.5em; }
@@ -94,7 +94,6 @@ a:hover {
     transform: translateX(-50%) rotate(var(--tape-angle));
 }
 .note-content { font-size: 0.9em; }
-
 .note blockquote { background-color: var(--light-grey); }
 
 .pagination-terse {
@@ -104,6 +103,25 @@ a:hover {
     flex-direction: row; 
     justify-content: space-around;
     margin-bottom: 2em;
+}
+
+/* GO TOP BUTTON */
+#go-top-btn {
+    display: none;
+    position: fixed;
+    bottom: calc(2rem + 10px);
+    right: calc((100vw - 700px) / 2 + 10px + 2.5em);
+    z-index: 99;
+    background-color: var(--light-grey);
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    padding: 10px;
+}
+
+@media screen and (max-width: 55em){
+    #go-top-btn { bottom: calc(60px + 2rem); right: calc(3.65rem + 10px); }
 }
 
 /**********/
@@ -134,6 +152,7 @@ a:hover {
 }
 
 @media screen and (max-width: 55em){
+    #layout-content { margin-bottom: calc(1rem + 60px); }
     #wrapper { display: block; width: auto; margin: 0.75em 1.15em; }
 } /* necessary to have width: auto; else width: 100vw will conflict */
 
@@ -208,13 +227,11 @@ a:hover {
 #header-nav { display: flex; flex-direction: row; justify-content: space-between; }
 
 #nav-home-bar {
-    display: flex; 
+    display: flex;
     align-items: center;
-    gap: 8px; 
-
+    gap: 8px;
     list-style: none;
     line-height: 1.2em;
-    font-size: 12px;
     margin: 0;
     padding: 0;
 }
@@ -234,6 +251,7 @@ a:hover {
     width: 1.75rem;
     height: 1.75rem;
     flex-shrink: 0;
+    padding: 5px;
 }
 
 #nav-home-bar-auto { list-style: none; }
@@ -242,20 +260,22 @@ a:hover {
 
 .icon-home{ mask-image: url(/images/icons/home.svg); background-color: var(--charcoal-blue); }
 .icon-user{ mask-image: url(/images/icons/settings.svg); background-color: var(--charcoal-blue); }
+.icon-top{ mask-image: url(/images/icons/top.svg); background-color: var(--charcoal-blue); }
 
 [class*="icon-"] { 
+    display: block; /* to prevent oval */
     mask-position: center;
     mask-repeat: no-repeat;
     mask-size: 25px;
     width: 25px;
     height: 25px;
     aspect-ratio: 1;
-    display: inline-flex;
+    flex-shrink: 0;
 }
 .icon-home, .icon-user {
-    mask-size: 15px;
-    width: 15px;
-    height: 15px;
+    mask-size: 20px;
+    width: 20px;
+    height: 20px;
 }
 
 #user-preferences { position: relative; display: inline-block; } /* acts as anchor, so #user-preferences-menu is positioned relative to it */
