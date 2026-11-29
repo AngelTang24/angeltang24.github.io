@@ -1,15 +1,14 @@
+
 {{ define "main" }}
+  <h1>{{ .Title | markdownify }}</h1>
 
-<h1>{{ .Title | markdownify }}</h1>
+  {{ .Content }}
 
-{{ .Content }}
-
-<ul>
-  {{ range .Pages }}
+  <ul>
+    {{ range .Pages }}
     <li>
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     </li>
-  {{ end }}
-</ul>
-
+    {{ end }}
+  </ul>
 {{ end }}

@@ -50,6 +50,7 @@ h1 { margin: 0.75em 0 0.25em 0; }
 }
 
 @media screen and (max-width: 55em){
+    #layout-content { padding: 1.15rem 0.75rem; }
     #wrapper { display: block; width: auto; margin: 0.75em 1.15em; }
 } /* necessary to have width: auto; else width: 100vw will conflict */
 
@@ -152,8 +153,6 @@ h1 { margin: 0.75em 0 0.25em 0; }
     flex-shrink: 0;
 }
 
-summary { list-style: none; cursor: pointer; }
-
 #nav-home-bar-auto { list-style: none; }
 
 #nav-home-bar [aria-current="page"]{ color: #4A5568; }
@@ -176,18 +175,29 @@ summary { list-style: none; cursor: pointer; }
     height: 15px;
 }
 
+#user-preferences { position: relative; display: inline-block; } /* acts as anchor, so #user-preferences-menu is positioned relative to it */
 #user-preferences-menu {
-    display: flex;
-    max-width: 400px;
-    list-style: none;
-    border: 1px dashed var(--button-grey);
-    border-radius: 6px;
-    background-color: var(--light-grey);
-    z-index: 1;
-    right: 0%;
     position: absolute;
+    top: calc(100% + 0.5rem);
+    right: calc(100% - 0.5rem);
+    right: -50%;
+    margin: 0;
+    padding: 0.5rem;
+
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+
+    z-index: 1;
     box-sizing: border-box;
+    background-color: rgba(245, 245, 245, 0.5);
+    border: 1px dashed var(--ash-grey);
+    border-radius: 10px;
 }
+#user-preferences summary { list-style: none; cursor: pointer; } 
+#user-preferences summary::-webkit-details-marker { display: none; }
 
 .soft-shadow {
     box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
