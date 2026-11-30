@@ -4,6 +4,7 @@
 
   {{ .Content }}
 
+  {{ if not .IsHome }}
   <ul>
     {{ range .Pages }}
     <li>
@@ -11,4 +12,5 @@
     </li>
     {{ end }}
   </ul>
+  {{ end }}
 {{ end }}

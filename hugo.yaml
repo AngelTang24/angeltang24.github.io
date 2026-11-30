@@ -21,3 +21,12 @@ menu:
     - name: About Site
       url: "about-site/"
       weight: 4
+
+markup:
+  highlight:
+    codeFences: true
+    guessSyntax: false
+    lineNos: false
+    noClasses: true
+    style: github
+    tabWidth: 4

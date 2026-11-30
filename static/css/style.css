@@ -11,13 +11,13 @@
     --meta-grey: #5C6167;
 }
 
-body { color: var(--charcoal-blue); background-color: #F5F5F5; line-height: 1.5em }
+body {color: var(--charcoal-blue);background-color: #F5F5F5; line-height: 1.5em;}
 img { max-width: 100%; width: 100%; height: auto; margin: 0; }
 /* float gives it newspaper-like wrapping */
 
 /* HEADINGS */
-h1, h2, h3 { margin: 0.75em 0 0.25em 0; font-stretch: 87.5% }
-h1 { font-size: 2em; }
+h1, h2, h3 { margin: 0.75em 0 0.25em 0; font-stretch: 87.5%; }
+h1 {font-size: 2em;line-height: 1.75rem;}
 h2 { font-weight: 600; font-size: 1.5em; border-bottom: 2px dotted currentColor; }
 h3 { font-weight: 500; font-style: italic; font-size: 1.35em; }
 h3 + p, h3 + ul { margin-top: 0.25em; }
@@ -56,6 +56,13 @@ a:hover {
     color: var(--vibrant-coral);
     text-decoration: underline 2px var(--vibrant-coral);
     text-underline-offset: 5px;
+}
+
+a[href^="http"]:has(img)::after {
+    content: " ↗\FE0E\00A0 Obtained from";
+    display: block;
+    font-size: 0.7em;
+    text-align: center;
 }
 
 /* TOC */
@@ -121,7 +128,17 @@ a:hover {
 }
 
 @media screen and (max-width: 55em){
-    #go-top-btn { bottom: calc(60px + 2rem); right: calc(3.65rem + 10px); }
+    #go-top-btn { bottom: calc(60px + 2rem); right: calc(2.15rem + 10px); }
+	blockquote { margin: 1em }
+}
+
+/* CODE */
+pre, .katex-display {
+    margin: 1.25em;
+	padding: 1em;
+	border: 0.25px dotted var(--button-grey);
+    border-radius: 10px;
+    overflow-x: auto;
 }
 
 /**********/
@@ -152,7 +169,7 @@ a:hover {
 }
 
 @media screen and (max-width: 55em){
-    #layout-content { margin-bottom: calc(1rem + 60px); }
+    #layout-content { margin-bottom: calc(1rem + 60px); padding: 1.0em; }
     #wrapper { display: block; width: auto; margin: 0.75em 1.15em; }
 } /* necessary to have width: auto; else width: 100vw will conflict */
 
@@ -224,7 +241,7 @@ a:hover {
 }
 
 /* HEADER */
-#header-nav { display: flex; flex-direction: row; justify-content: space-between; }
+#header-nav { display: flex; flex-direction: row; justify-content: space-between; gap: 20px; }
 
 #nav-home-bar {
     display: flex;
@@ -232,6 +249,9 @@ a:hover {
     gap: 8px;
     list-style: none;
     line-height: 1.2em;
+	font-size: 1.0em;
+	white-space: nowrap;
+	overflow-x: auto;
     margin: 0;
     padding: 0;
 }
