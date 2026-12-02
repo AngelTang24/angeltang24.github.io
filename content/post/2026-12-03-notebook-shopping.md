@@ -1,5 +1,5 @@
 ---
-title: “Notebook shopping”
+title: "Notebook shopping"
 date: 2026-12-03
 tags: 
   - life 
